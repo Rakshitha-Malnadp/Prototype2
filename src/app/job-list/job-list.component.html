@@ -1,0 +1,50 @@
+<app-date-scroller (dateSelected)="onDateSelected($event)"></app-date-scroller>
+
+<div class="header-row">
+    <div class="order-details">
+        <div class="order-title">{{ jobs[0].orderNumber }}</div>
+        <div class="order-person">{{ jobs[0].person }}</div>
+    </div>
+    <div class="job-details">
+        <div class="job-number">{{ jobs[0].jobNumber }}</div>
+        <div class="job-time">{{ jobs[0].time }}</div>
+    </div>
+</div>
+
+
+<div class="task-list-section">
+    <ng-container *ngIf="jobs.length > 0">
+        <div class="job-tasks" *ngFor="let task of jobs[0].tasks">
+            <div class="task-card">
+                <div class="task-info">
+                    <div class="task-title-row">
+                        <span class="task-title">{{ task.name }}</span>
+                        <span class="task-status">
+                            <!-- Status Icon (image, svg, or font-icon) -->
+                            <span class="status-icon">
+                                <cds-tag type="gray" skeleton="flase" size="md">
+                                    <div cdsTagIcon>
+                                        <svg ibmIcon="settings" size="16"></svg>
+                                    </div>
+                                    <span class="status-label">{{ task.status | titlecase }}</span>
+                                </cds-tag>
+                            </span>
+
+                        </span>
+
+                    </div>
+                    <div class="task-code">{{ task.taskCode }}</div>
+                    <div class="task-time">
+                        <span>{{ task.slot }}</span>
+                    </div>
+                </div>
+                <div class="task-action-row">
+                    <!-- Placeholder for action icons -->
+                    <button class="task-action-btn">Start Job</button>
+                    <span class="img-placeholder">[Msg]</span>
+                    <span class="img-placeholder">[Info]</span>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</div>

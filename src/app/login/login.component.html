@@ -1,0 +1,31 @@
+<div class="auth-wrapper">
+  <app-auth></app-auth>
+</div>
+
+<div class="login-container">
+  <div class="image-gallery">
+    <img src="assets/image1.png" alt="Image 1">
+    <img src="assets/image2.png" alt="Image 2">
+    <img src="assets/image3.png" alt="Image 3">
+  </div>
+
+  <div class="form-container">
+    <label for="username">Username</label>
+    <input id="username" type="text" placeholder="Enter username" [(ngModel)]="username">
+
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="Enter password" [(ngModel)]="password">
+
+    <inc-button incButton="primary"
+                width="100%"
+                size="sm"
+                style="height: 40px;"
+                [hasIcon]="true"
+                iconName="next_outline"
+                iconSize="16"
+                buttonText="Login"
+                (click)="login(username, password)">
+      <span>Login</span>
+    </inc-button>
+  </div>
+</div>

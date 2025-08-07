@@ -1,0 +1,224 @@
+/* General resets & scroll style */
+:host {
+  display: block;
+ // background: #f4f7fa;
+  min-height: 100vh;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+/* Header row */
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: none;
+  padding: 0.5rem 1rem;
+  gap: 1.2rem;
+}
+
+/* User avatar placeholder */
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #e6efff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.img-placeholder {
+  width: 34px;
+  height: 34px;
+  background: #dae6f5;
+  color: #87a5cc;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+.img-placeholder.clock {
+  width: 22px;
+  height: 22px;
+  font-size: 0.85rem;
+}
+
+/* Job summary */
+.order-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.order-title {
+  font-size: 1.14rem;
+  font-weight: bold;
+  color: #222947;
+  margin-bottom: 2px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.order-person {
+  font-size: 0.96rem;
+  color: #b5bac2;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Right column - job details */
+.job-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+}
+.job-number {
+  color:#222947;
+  font-size: 1.01rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+.job-time {
+  color: #b5bac2;
+  font-size: 0.92rem;
+  font-weight: 400;
+  white-space: nowrap;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive for mobile */
+// @media (max-width: 600px) {
+//   .header-row {
+//     flex-direction: column;
+//     align-items: flex-start;
+//     gap: 0.5rem;
+//     padding: 0.5rem 0.5rem;
+//   }
+//   .job-details {
+//     align-items: flex-start;
+//     margin-top: 2px;
+//   }
+// }
+
+
+.task-list-section {
+  margin-top: 1.2rem;
+  padding: 0 1rem;
+}
+
+/* Task/Job Card */
+.job-tasks {
+  margin-bottom: 1.3rem;
+}
+.task-card {
+  background: #F4F4F4;
+  border-radius: 0px;
+  box-shadow: 0 2px 8px #e5ebf1;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.task-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.task-title {
+  font-weight: 600;
+  font-size: 1.06rem;
+  color: #143869;
+}
+.task-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem; // Slightly more space if using real icon
+}
+
+/* Icon styling: adjust size to match text visually */
+.status-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px; // Match icon/image to 18–20px for badges
+  height: 19px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f3f4f6; // Subtle background only if your icon isn't circular
+  margin-right: 2px;
+  box-sizing: border-box;
+
+  img, svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+
+/* Status label: modern, semi-bold, more refined color */
+.status-label {
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #d1b458; // warm upgraded gold, tweak to match your theme
+  margin-left: 0.18rem; // allows text to breathe when swapping in icons
+  letter-spacing: 0.01em;
+  text-transform: capitalize;
+}
+
+.task-code {
+  margin-top: 0.1rem;
+  color: #8896aa;
+  font-size: 0.94rem;
+}
+.task-time {
+  color: #33395b;
+  font-size: 0.97rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.22rem;
+}
+
+/* Actions */
+.task-action-row {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.task-action-btn {
+  background: #1976d2;
+  color: #fff;
+  padding: 0.52rem 1.3rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: 0 1px 4px #e5eaf1;
+  cursor: pointer;
+  //transition: background .21s;
+}
+.task-action-btn:hover {
+  background: #1455a2;
+}
+
+// @media (max-width: 600px) {
+//   .header-row, .task-card {
+//     padding: 0.9rem;
+//   }
+//   .main-header, .header-row {
+//     flex-direction: column;
+//     align-items: flex-start;
+//     gap: 0.3rem;
+//   }
+// }

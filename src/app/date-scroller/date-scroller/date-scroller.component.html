@@ -1,0 +1,14 @@
+<div class="scroller-wrapper">
+  <button class="scroll-btn" (click)="scrollLeft()">&#8249;</button>
+  <div id="date-container" class="date-container">
+    <div
+      class="date"
+      *ngFor="let date of dates"
+      [class.selected]="isSelected(date)"
+      (click)="selectDate(date)"
+    >
+      <div class="day-num">{{ date | date:'d' }}</div>
+    </div>
+  </div>
+  <button class="scroll-btn" (click)="scrollRight()">&#8250;</button>
+</div>

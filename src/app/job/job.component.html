@@ -1,0 +1,31 @@
+<div class="job">
+
+  <!-- ✅ Use the date scroller component -->
+  <app-date-scroller (dateSelected)="onDateSelected($event)"></app-date-scroller>
+  
+  <div class="job-component">
+  <div class="job-header">
+    <div class="job-time">08:00</div>
+    <div class="job-details">Start time: 8:30 | End time: 00:00</div>
+    <div class="job-title">Technician Repairmen Riener</div>
+  </div>
+
+  <div class="job-stats">
+    <div class="stat">
+      <div class="stat-value">3</div>
+      <div class="stat-label">orders</div>
+      <div class="stat-detail">00:00 hrs No ongoing order</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">10</div>
+      <div class="stat-label">jobs assigned</div>
+      <div class="stat-detail">00:00 hrs No ongoing jobs</div>
+    </div>
+  </div>
+
+  <div class="job-actions">
+    <button class="action-button">Begin Day</button>
+    <button class="action-button">Begin Day</button>
+  </div>
+  </div>
+</div>

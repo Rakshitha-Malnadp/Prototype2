@@ -1,0 +1,465 @@
+openapi: 3.0.1
+info:
+  title: MockAPI
+  version: '1.0'
+
+servers:
+  -url: https://localhost:44373/api
+  description: Local deployment server
+
+paths: 
+  /api/Mock/login:
+    get:
+      tags:
+        - Mock
+      parameters:
+        - name: username
+          in: query
+          schema:
+            type: string
+        - name: password
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: boolean
+            application/json:
+              schema:
+                type: boolean
+            text/json:
+              schema:
+                type: boolean
+  /api/Mock/pageload:
+    post:
+      tags:
+        - Mock
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FilterProperties'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/FilterProperties'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/FilterProperties'
+      responses:
+        '200':
+          description: OK
+  /api/Mock/getemp:
+    get:
+      tags:
+        - Mock
+      responses:
+        '200':
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Employee'
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Employee'
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Employee'
+  /api/Mock/getjobs:
+    get:
+      tags:
+        - Mock
+      parameters:
+        - name: orderNo
+          in: query
+          schema:
+            type: string
+        - name: resources
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ServiceJob'
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ServiceJob'
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ServiceJob'
+  /api/Mock/addclocking:
+    post:
+      tags:
+        - Mock
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClockingEntry'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/ClockingEntry'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/ClockingEntry'
+      responses:
+        '200':
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: boolean
+            application/json:
+              schema:
+                type: boolean
+            text/json:
+              schema:
+                type: boolean
+  /api/Mock/getClockings:
+    get:
+      tags:
+        - Mock
+      parameters:
+        - name: EmpNo
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            text/plain:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ClockingEntry'
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ClockingEntry'
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ClockingEntry'
+components:
+  schemas:
+    ApprovalAllowedFor:
+      enum:
+        - 0
+        - 1
+        - 2
+        - 3
+        - 4
+      type: integer
+      format: int32
+    ClockingEntry:
+      type: object
+      properties:
+        licenseNo:
+          type: string
+          nullable: true
+        vin:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        description2:
+          type: string
+          nullable: true
+        date:
+          type: string
+          format: date-time
+        startTime:
+          type: string
+          format: date-time
+          nullable: true
+        endTime:
+          type: string
+          format: date-time
+          nullable: true
+        taskTypeCode:
+          type: string
+          nullable: true
+        completed:
+          type: boolean
+        lineNo:
+          type: integer
+          format: int32
+        jobNo:
+          type: integer
+          format: int32
+        empNo:
+          type: string
+          nullable: true
+        orderNo:
+          type: string
+          nullable: true
+        duration:
+          type: integer
+          format: int32
+        statisticsGroup:
+          type: integer
+          format: int32
+        open:
+          type: boolean
+        archived:
+          type: boolean
+        isAppointmentDateNull:
+          type: boolean
+        isPickupDateNull:
+          type: boolean
+        isClocked:
+          type: boolean
+        documentType:
+          type: integer
+          format: int32
+        repeatedRepair:
+          type: boolean
+        detailedDescriptionExists:
+          type: boolean
+        hasLeft:
+          type: boolean
+        displayStartTime:
+          type: string
+          nullable: true
+          readOnly: true
+        displayEndTime:
+          type: string
+          nullable: true
+          readOnly: true
+        displayStartDate:
+          type: string
+          nullable: true
+          readOnly: true
+        displayEndDate:
+          type: string
+          nullable: true
+          readOnly: true
+      additionalProperties: false
+    Employee:
+      type: object
+      properties:
+        tenant:
+          type: string
+          nullable: true
+        company:
+          type: string
+          nullable: true
+        'no':
+          type: string
+          nullable: true
+        resourceNo:
+          type: string
+          nullable: true
+        status:
+          $ref: '#/components/schemas/EmployeeStatus'
+        name:
+          type: string
+          nullable: true
+        firstName:
+          type: string
+          nullable: true
+        lastName:
+          type: string
+          nullable: true
+        serviceAdvisor:
+          type: integer
+          format: int32
+        workCompletedAllowed:
+          type: integer
+          format: int32
+        makeCode:
+          type: string
+          nullable: true
+        password:
+          type: string
+          nullable: true
+        picture:
+          type: string
+          format: byte
+          nullable: true
+        taskTypeCode:
+          type: string
+          nullable: true
+        allowTCCorrections:
+          type: integer
+          format: int32
+        personalId:
+          type: string
+          nullable: true
+        jobTitle:
+          type: string
+          nullable: true
+        administrative:
+          type: integer
+          format: int32
+        inactiveDate:
+          type: string
+          format: date-time
+        terminationDate:
+          type: string
+          format: date-time
+        taskTypeGroupCode:
+          type: string
+          nullable: true
+        timeApprovalPassword:
+          type: string
+          nullable: true
+        approvalAllowedFor:
+          $ref: '#/components/schemas/ApprovalAllowedFor'
+        allowEndClockingAfterwards:
+          type: integer
+          format: int32
+        allowManualRegistration:
+          type: integer
+          format: int32
+        statisticsGroupCode:
+          type: string
+          nullable: true
+        initials:
+          type: string
+          nullable: true
+        deleted:
+          type: integer
+          format: int32
+        displayName:
+          type: string
+          nullable: true
+      additionalProperties: false
+    EmployeeStatus:
+      enum:
+        - 0
+        - 1
+        - 2
+      type: integer
+      format: int32
+    FilterProperties:
+      type: object
+      properties:
+        selectedDate:
+          type: string
+          format: date-time
+        selectedResources:
+          type: array
+          items:
+            type: string
+          nullable: true
+      additionalProperties: false
+    Resource:
+      type: object
+      properties:
+        'no':
+          type: string
+          nullable: true
+        name:
+          type: string
+          nullable: true
+      additionalProperties: false
+    ServiceJob:
+      type: object
+      properties:
+        licenseNo:
+          type: string
+          nullable: true
+        vin:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+        description2:
+          type: string
+          nullable: true
+        date:
+          type: string
+          format: date-time
+        startTime:
+          type: string
+          format: date-time
+        endTime:
+          type: string
+          format: date-time
+        displayStartDate:
+          type: string
+          nullable: true
+        displayEndDate:
+          type: string
+          nullable: true
+        displayStartTime:
+          type: string
+          nullable: true
+        displayEndTime:
+          type: string
+          nullable: true
+        taskTypeCode:
+          type: string
+          nullable: true
+        completed:
+          type: boolean
+        lineNo:
+          type: integer
+          format: int32
+        jobNo:
+          type: integer
+          format: int32
+        resourceNo:
+          type: string
+          nullable: true
+        resource:
+          $ref: '#/components/schemas/Resource'
+        orderNo:
+          type: string
+          nullable: true
+        duration:
+          type: integer
+          format: int32
+        statisticsGroup:
+          type: integer
+          format: int32
+        open:
+          type: boolean
+        archived:
+          type: boolean
+        subElements:
+          nullable: true
+        isAppointmentDateNull:
+          type: boolean
+        isPickupDateNull:
+          type: boolean
+        isClocked:
+          type: boolean
+        documentType:
+          type: integer
+          format: int32
+        repeatedRepair:
+          type: boolean
+        detailedDescriptionExists:
+          type: boolean
+        hasLeft:
+          type: boolean
+      additionalProperties: false

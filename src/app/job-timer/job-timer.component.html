@@ -1,0 +1,58 @@
+<div class="job-timer">
+
+    <div class="header-row">
+        <div class="order-details">
+            <div class="order-title">{{ jobs[0].orderNumber }}</div>
+            <div class="order-person">{{ jobs[0].person }}</div>
+        </div>
+        <div class="job-details">
+            <div class="job-number">{{ jobs[0].jobNumber }}</div>
+            <div class="job-time">{{ jobs[0].time }}</div>
+        </div>
+    </div>
+
+    
+    <div class="header-row">
+        <div class="order-details">
+            <div class="order-title">{{ jobs[0].orderNumber }}</div>
+            <div class="order-person">{{ jobs[0].person }}</div>
+        </div>
+        <div class="job-details">
+            <div class="job-number">{{ jobs[0].jobNumber }}</div>
+            <div class="job-time">{{ jobs[0].time }}</div>
+        </div>
+    </div>
+    
+    <div class="job-timer-container">
+        <div class="timer-section">
+            <div class="timer-circle-outer">
+                <svg class="progress-ring" width="192" height="192">
+                    <circle class="progress-ring__background" cx="96" cy="96" r="86" />
+                    <circle class="progress-ring__circle" cx="96" cy="96" r="86" [attr.stroke-dasharray]="circumference"
+                        [attr.stroke-dashoffset]="progressOffset" />
+                </svg>
+                <div class="timer-content">
+                    <span class="timer-value">{{ timerDisplay }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="job-details">
+        <div class="detail">
+            <span class="label">Scheduled End:</span>
+            <span class="value">10:00</span>
+        </div>
+        <div class="detail">
+            <span class="label">Overtime:</span>
+            <span class="value">00:00</span>
+        </div>
+    </div>
+    <div class="actions">
+        <button class="btn comment">Comment</button>
+        <button class="btn instruction">Instruction</button>
+        <button class="btn stop">Stop Job</button>
+        <button class="btn complete">Complete Job</button>
+    </div>
+</div>

@@ -1,0 +1,174 @@
+.timer-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 2.5rem 0 2rem 0;
+}
+
+.timer-circle-outer {
+  position: relative;
+  width: 192px;
+  height: 192px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-ring {
+  position: absolute;
+  top: 0; left: 0;
+  width: 192px; height: 192px;
+  transform: rotate(-90deg); // Start progress at top
+}
+
+.progress-ring__background {
+  fill: none;
+  stroke: #e5e8f4;
+  stroke-width: 16;
+}
+
+.progress-ring__circle {
+  fill: none;
+  stroke: #486ac9;
+  stroke-width: 16;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s cubic-bezier(.55,.03,.69,.98);
+  filter: drop-shadow(0 2px 9px #375eab29);
+}
+
+.timer-content {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-value {
+  font-size: 1.8rem;
+  font-family: 'Roboto Mono', 'Menlo', monospace;
+  font-weight: 700;
+  color: #212c43;
+  letter-spacing: 0.03em;
+  background: rgba(255,255,255,0.45);
+  border-radius: 20px;
+  padding: 0.1em 0.3em;
+  box-shadow: 0 2px 11px 0 #e1e6f0;
+}
+
+.time {
+  font-size: 42px;
+  font-weight: 500;
+  color: #070417;
+}
+
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: none;
+  padding: 0.5rem 1rem;
+  gap: 1.2rem;
+}
+
+.job-details {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.order-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.order-title {
+  font-size: 1.14rem;
+  font-weight: bold;
+  color: #222947;
+  margin-bottom: 2px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.order-person {
+  font-size: 0.96rem;
+  color: #b5bac2;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Right column - job details */
+.job-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 0;
+}
+.job-number {
+  color:#222947;
+  font-size: 1.01rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+.job-time {
+  color: #b5bac2;
+  font-size: 0.92rem;
+  font-weight: 400;
+  white-space: nowrap;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.detail {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.value {
+  font-weight: 400;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.comment {
+  background-color: #e2e7f3;
+  color: #4c68b1;
+}
+
+.instruction {
+  background-color: #f4f4f4;
+  color: #161616;
+}
+
+.stop {
+  background-color: #ffcccc;
+  color: #b30000;
+}
+
+.complete {
+  background-color: #4c68b1;
+  color: #ffffff;
+}
